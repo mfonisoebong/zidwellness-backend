@@ -1,0 +1,38 @@
+{
+  "name": "zidwellness-backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "seed": "node --env-file=.env src/seed.ts",
+    "seed:settings": "node --env-file=.env src/seedSettings.ts",
+    "typecheck": "tsc",
+    "test": "node --env-file=.env --test test/*.test.ts"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "mongodb": "^8.0.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^11.4.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "~7.1.2"
+  }
+}

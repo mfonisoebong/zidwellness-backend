@@ -1,0 +1,16 @@
+name: zidwellness
+
+services:
+  mongodb:
+    image: mongodb/mongodb-community-server:8.0-ubi8-slim@sha256:e81b57d57e5e6ea01de4657402a94ca751fa9979e6e8aacbc8e2f33350ce0162
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${MONGO_PORT:-27017}:27017'
+    environment:
+      MONGODB_INITDB_ROOT_USERNAME: ${MONGO_USER:?set MONGO_USER in .env}
+      MONGODB_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?set MONGO_PASSWORD in .env}
+    volumes:
+      - mongodb-data:/data/db
+
+volumes:
+  mongodb-data:
