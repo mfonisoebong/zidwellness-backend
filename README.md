@@ -1,6 +1,6 @@
 # Zidwellness backend
 
-Express and MongoDB API for `zidwellness-frontend`. Node 24 or later runs the TypeScript directly, so there is no build step.
+Express and MongoDB API for `zidwellness-frontend`. In development, Node 24 or later runs the TypeScript directly. For production, `pnpm build` compiles it to JavaScript in `dist`.
 
 ```sh
 pnpm install
@@ -11,6 +11,13 @@ pnpm seed              # demo accounts; run again to reset them
 pnpm dev               # http://localhost:4000
 pnpm test              # uses its own temporary database
 pnpm typecheck
+```
+
+To run the production build:
+
+```sh
+pnpm build             # compiles src to dist
+pnpm start             # runs dist/server.js, so build first
 ```
 
 MongoDB keeps the username and password it was first started with. Changing them in `.env` later does not change the database.
